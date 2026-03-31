@@ -1,0 +1,109 @@
+* { margin:0; padding:0; box-sizing:border-box; }
+
+body {
+    font-family: Poppins, sans-serif;
+    background: linear-gradient(135deg, #0a0f24, #1e3a8a, #3b82f6);
+    background-size: 400% 400%;
+    animation: bgShift 25s ease infinite;
+    color: #222;
+}
+
+@keyframes bgShift { 0%{background-position:0% 50%} 50%{background-position:100% 50%} 100%{background-position:0% 50%} }
+
+html { scroll-behavior: smooth; }
+
+/* Navbar — glass neon */
+.navbar {
+    background: rgba(10,15,36,0.7);
+    backdrop-filter: blur(15px);
+    display:flex; justify-content:space-between; padding:20px 40px;
+    position:sticky; top:0; z-index:100; box-shadow:0 0 30px rgba(0,255,255,0.3);
+}
+
+.logo {
+    font-family:'Orbitron',sans-serif; font-size:36px; font-weight:700;
+    letter-spacing:6px; color:#00ffff; text-shadow:0 0 15px #00ffff, 0 0 30px #00ffff;
+}
+
+.nav-links { list-style:none; display:flex; gap:30px; }
+.nav-links a {
+    text-decoration:none; color:#fff !important; font-weight:600; font-size:20px;
+    text-shadow:0 0 10px #00ffcc; transition:all .3s;
+}
+.nav-links a:hover {
+    color:#00ffcc !important; text-shadow:0 0 25px #00ffcc, 0 0 40px #00ffcc;
+    transform:scale(1.1);
+}
+
+/* Hero ultra neon */
+.hero {
+    background: linear-gradient(45deg,#0a0f24,#1e3a8a,#3b82f6);
+    background-size:400% 400%; animation:heroPulse 12s ease infinite;
+    height:100vh; display:flex; flex-direction:column; align-items:center; justify-content:center;
+    text-align:center; position:relative; overflow:hidden;
+}
+.hero::before {
+    content:''; position:absolute; inset:0;
+    background:radial-gradient(circle,rgba(0,255,255,0.15) 0%,transparent 70%);
+    animation:glowPulse 8s ease infinite;
+}
+@keyframes heroPulse { 0%,100%{background-position:0% 50%} 50%{background-position:100% 50%} }
+@keyframes glowPulse { 0%,100%{opacity:0.6} 50%{opacity:1} }
+
+.hero-title { font-size:7rem; color:#fff; text-shadow:0 0 20px #00ffff,0 0 40px #00ffff,0 0 60px #00ffff; }
+.hero-subtitle { font-size:3.2rem; font-weight:700; letter-spacing:8px; color:#00ffcc; text-shadow:0 0 15px #00ffcc; }
+
+.hero .btn {
+    background:linear-gradient(90deg,#00ffff,#ff00cc); color:#111827;
+    padding:15px 35px; border-radius:50px; font-size:18px; font-weight:700;
+    box-shadow:0 0 30px #00ffff; transition:all .4s;
+}
+.hero .btn:hover { transform:scale(1.15) translateY(-5px); box-shadow:0 0 50px #ff00cc,0 0 70px #00ffff; }
+
+/* Sections & neon titles */
+.section { padding:80px 10%; background:linear-gradient(135deg,#0f172a,#1e3a8a); }
+.section-title, .section h1, .section h2 {
+    color:#fff; text-shadow:0 0 10px #00ffff,0 0 20px #00ffff,0 0 30px #ff00cc;
+}
+
+/* Cards explode on hover */
+.card, .event-card {
+    background:linear-gradient(145deg,#557ff4,#052456); border:2px solid #00ffff;
+    box-shadow:0 0 25px rgba(0,255,255,0.4); transition:all .4s cubic-bezier(0.175,0.885,0.32,1.275);
+}
+.card:hover, .event-card:hover {
+    transform:translateY(-15px) scale(1.05);
+    box-shadow:0 0 60px #00ffff,0 0 80px #ff00cc; border-color:#ff00cc;
+}
+
+/* Team — CRAZY circular neon photos */
+#team { background:#0a0f24; padding:80px 40px; }
+.team-grid {
+    display:grid; grid-template-columns:repeat(auto-fit,minmax(180px,1fr)); gap:25px;
+}
+.team-card {
+    background:rgba(34,60,128,0.7); padding:20px; border-radius:20px; text-align:center;
+    border:3px solid #00ffff; box-shadow:0 0 25px #00ffff; transition:all .4s; color:white;
+}
+.team-card img {
+    width:130px; height:130px; border-radius:50%; border:4px solid #ff00cc;
+    box-shadow:0 0 30px #ff00cc,0 0 50px #00ffff; margin-bottom:15px; object-fit:cover;
+}
+.team-card:hover {
+    transform:rotate(5deg) scale(1.08); background:#1c2b4a; box-shadow:0 0 60px #ff00cc;
+}
+.team-card span { font-size:15px; color:#8fb3ff; display:block; margin-top:5px; }
+
+/* Contact glowing */
+.contact-form input, .contact-form textarea {
+    background:rgba(255,255,255,0.1); border:2px solid #00ffff; color:white;
+    box-shadow:0 0 15px rgba(0,255,255,0.5);
+}
+.contact-form input:focus, .contact-form textarea:focus {
+    border-color:#ff00cc; box-shadow:0 0 30px #ff00cc;
+}
+
+footer {
+    background:linear-gradient(to right,#233eaa,#00ffff); color:#111;
+    text-shadow:0 0 10px #fff; padding:20px; text-align:center;
+}
